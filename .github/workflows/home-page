@@ -1,54 +1,103 @@
-<html>
-    <head>
-        <title>
-            my page!!
-        </title>
-        <style>
-            .button-raw {
-                display: flex;
-                flex-direction: column; 
-                align-items: center;
-                gap: 16px;              
-                margin-top: 40px;
-            }
-            .btn {
-                display: inline-flex;
-                justify-content: center;
-                align-items: center;
-                box-sizing: border-box;
-                width: 500px;           
-                height: 104px;           
-                font-size: 39px;        
-                text-decoration: none;  
-                color: black;
-                background-color: #cbf20b;
-                border: 1px solid #999;
-                border-radius: 6px;
-            }
-            p{
-                background-color: black;
-                color: white;
-                padding: 5%;
-                
-                
-            }
-            .btn:hover {
-                background-color: #cbf20ba2;
-            }
-        </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Software Design Project</title>
+    <style>
+        :root {
+            --navy: #003158;       /* header + buttons */
+            --navy-dark: #00203a;  /* button border / pressed */
+            --gold: #e0b73a;       /* hover accent */
+            --text-light: #f6ebeb;
+        }
 
-    </head>
-    <body>
-        <header>
-            <p>GAU</p>
-        </header>
-        <div class="button-raw">
-                <a class="btn" href="Timetable.html">Timetable</a>
-                <a class="btn" href="Adviser.html">aspecteter</a>
-        </div>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f3f5f8;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            background-color: var(--navy);
+            color: var(--text-light);
+            padding: 24px 5%;
+            border-bottom: 5px solid var(--gold);
+        }
+
         
+        .logo {
+            height: 110px;
+            width: auto;
+        }
 
+        .titles h1 {
+            margin: 0;
+            font-size: 36px;
+        }
 
+        .titles h2 {
+            margin: 6px 0 0;
+            font-size: 24px;
+            font-weight: normal;
+            color: var(--gold);
+        }
 
-    </body>
+        .button-raw {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            width: 500px;
+            max-width: 90%;
+            height: 104px;
+            font-size: 39px;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: var(--navy);
+            border: 2px solid var(--navy-dark);
+            border-radius: 6px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            background-color: var(--gold);
+            color: var(--navy-dark);
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column; text-align: center; }
+            .titles h1 { font-size: 26px; }
+            .titles h2 { font-size: 19px; }
+            .btn { font-size: 28px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="logo" src="girne american logo.png" 
+        <div class="titles">
+            <h1>Girne American University</h1>
+            <h2>Faculty of Engineering</h2>
+        </div>
+    </header>
+
+    <div class="button-raw">
+        <a class="btn" href="time table.html">Timetable</a>
+        <a class="btn" href="Adviser.html">Advisor</a>
+    </div>
+</body>
 </html>
