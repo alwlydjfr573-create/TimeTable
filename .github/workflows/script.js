@@ -11,121 +11,7 @@ const MAX_COURSES = 8;   // the most courses the table can hold
 // ===== DATA: the filing cabinet =====
 // A course with several groups = several cards with the SAME code,
 // each with its own group ("G1", "G2"...).
-const courses = {
-    "Computer Engineering": {
-        "1st year": {
-            "fall": [
-                {
-                    code: "CH101",
-                    name: "General Chemistry",
-                    group: "G1",
-                    sessions: [
-                        { day: "Tuesday", start: "14:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "CH101",
-                    name: "General Chemistry",
-                    group: "G2",
-                    sessions: [
-                        { day: "Thursday", start: "09:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "MT111",
-                    name: "Calculus I",
-                    group: "G1",
-                    sessions: [
-                        { day: "Monday", start: "12:00", hours: 2 },
-                        { day: "Tuesday", start: "09:00", hours: 2 }
-                    ]
-                },
-                {
-                    code: "MT111",
-                    name: "Calculus I",
-                    group: "G2",
-                    sessions: [
-                        {day: "Thursday", start: "12:00", hours: 2},
-                        {day: "Friday", start: "13:00", hours: 2}
-                    ]
-                },
-                {
-                    code: "PS111",
-                    name: "General Physics",
-                    group: "G1",
-                    sessions: [
-                        { day: "Wednesday", start: "09:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "PS111",
-                    name: "General Physics",
-                    group: "G2",
-                    sessions: [
-                        { day: "Wednesday", start: "14:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "ENG101",
-                    name: "Introduction to Computer",
-                    group: "G1",
-                    sessions: [
-                        { day: "Monday", start: "09:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "ENG101",
-                    name: "Introduction to Computer",
-                    group: "G2",
-                    sessions: [
-                        { day: "Wednesday", start: "09:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "ENG103",
-                    name: "Computer Aided Design",
-                    group: "G1",
-                    sessions: [
-                        { day: "Monday", start: "14:00", hours: 3 }
-                    ]
-                },
-                {
-                    code: "ENG103",
-                    name: "Computer Aided Design",
-                    group: "G2",
-                    sessions: [
-                        { day: "Tuesday", start: "11:00", hours: 3 }
-                    ]
-                }
-            ],
-            "spring": []
-        },
-        "3rd year": {
-            "fall": [
-                {
-                    code: "CEN 307",
-                    sessions: [
-                        { day: "Wednesday", start: "09:00", hours: 3 },
-                        { day: "Friday", start: "14:00", hours: 2 }
-                    ]
-                }
-            ],
-            "spring": []
-        },
-        "4th year": {
-            "fall": [
-                {
-                    code: "CEN 403",
-                    sessions: [
-                        { day: "Monday", start: "12:00", hours: 2 },
-                        { day: "Tuesday", start: "12:00", hours: 2 }
-                    ]
-                }
-            ],
-            "spring": []
-        }
-    }
-};
+const courses = {};
 
 // The names in the Department menu
 const departments = [
@@ -735,9 +621,28 @@ function updateFilterLock() {
         lockFilter("Pick a department first");
     } else if (shownCourses.length >= MAX_COURSES) {
         lockFilter("The table is full (" + MAX_COURSES + " courses). Remove a course to add more.");
+    } else if (!courses[selectedDepartment]) {
+        lockFilter("No timetable loaded for this department");
     } else {
         unlockFilter();
     }
+}
+function loadDepartment(name) {
+    if (courses[name]) return;   // already loaded
+
+    fetch(encodeURIComponent(name) + ".json")
+        .then(response => {
+            if (!response.ok) throw new Error("File not found");
+            return response.json();
+        })
+        .then(data => {
+            courses[name] = data[name];
+            updateFilterLock();
+        })
+        .catch(error => {
+            showNotice("No timetable file for " + name);
+            console.log(error);
+        });
 }
 
 // ===== THE FLOW: Department, then Year, then Semester, then add to the table =====
@@ -748,6 +653,7 @@ function askDepartment() {
         departmentBtn.textContent = name;
         semesterBtn.textContent = defaultFilterText;
         updateFilterLock();
+        loadDepartment(name);
     }, departmentBtn);
 }
 
